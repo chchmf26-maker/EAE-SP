@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hia Cheng Hao — EAE Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── TOKENS ── */
+  :root {
+    --ink:        #0D0D0D;
+    --paper:      #F2F2F2;
+    --gold:       #FFFFFF;
+    --gold-light: #CCCCCC;
+    --navy:       #111111;
+    --slate:      #555555;
+    --border:     #DEDEDE;
+    --white:      #FFFFFF;
+
+    --display: 'Playfair Display', Georgia, serif;
+    --body:    'Inter', system-ui, sans-serif;
+    --mono:    'JetBrains Mono', monospace;
+
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--body);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10, 22, 40, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+
+  .nav-brand {
+    font-family: var(--display);
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 100px 8vw 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Signature element: a large ruled ledger line grid behind the hero */
+  #hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 59px,
+        rgba(255,255,255,0.06) 59px,
+        rgba(255,255,255,0.06) 60px
+      );
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s var(--ease) 0.1s forwards;
+  }
+
+  .hero-name {
+    font-family: var(--display);
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.4rem;
+    opacity: 0;
+    animation: fadeUp 0.7s var(--ease) 0.2s forwards;
+  }
+
+  .hero-name span { color: var(--gold); }
+
+  .hero-tagline {
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    max-width: 600px;
+    margin: 1.2rem 0 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s var(--ease) 0.35s forwards;
+  }
+
+  .hero-badges {
+    display: flex; flex-wrap: wrap; gap: 0.75rem;
+    opacity: 0;
+    animation: fadeUp 0.7s var(--ease) 0.5s forwards;
+  }
+
+  .badge {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #CCCCCC;
+    padding: 0.4rem 1rem;
+    border-radius: 2px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 8vw;
+    display: flex; align-items: center; gap: 0.75rem;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.75rem;
+    font-family: var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.7s var(--ease) 0.7s forwards;
+  }
+  .hero-scroll::before {
+    content: '';
+    display: block; width: 40px; height: 1px;
+    background: rgba(255,255,255,0.3);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 90px 8vw;
+    border-bottom: 1px solid var(--border);
+  }
+
+  section:nth-child(even) { background: var(--white); }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 3rem;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 1rem;
+    display: inline-block;
+  }
+
+  /* ── REVEAL ANIMATION ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+  }
+  .reveal.visible {
+    opacity: 1; transform: none;
+  }
+
+  /* ── ENTREPRENEURSHIP ── */
+  .venture-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .venture-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    padding: 1.8rem;
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+  section:nth-child(even) .venture-card { background: var(--paper); }
+
+  .venture-card:hover {
+    box-shadow: 0 8px 32px rgba(10,22,40,0.1);
+    transform: translateY(-3px);
+  }
+
+  .venture-tag {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .venture-name {
+    font-family: var(--display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+
+  .venture-desc {
+    font-size: 0.9rem;
+    color: var(--slate);
+    line-height: 1.7;
+  }
+
+  /* ── SALES DATA TABLE ── */
+  .data-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+
+  thead {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  thead th {
+    padding: 0.9rem 1.2rem;
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    font-weight: 500;
+  }
+
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: rgba(0,0,0,0.03); }
+
+  tbody td {
+    padding: 0.85rem 1.2rem;
+    color: var(--ink);
+    vertical-align: top;
+  }
+
+  .num {
+    font-family: var(--mono);
+    font-weight: 500;
+    color: var(--navy);
+  }
+
+  .data-total {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+
+  .total-pill {
+    background: var(--navy);
+    color: var(--white);
+    padding: 0.8rem 1.5rem;
+    display: flex; flex-direction: column;
+    gap: 0.2rem;
+  }
+  .total-pill .t-val {
+    font-family: var(--display);
+    font-size: 1.6rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .total-pill .t-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* ── TIMELINE (Leadership / Service) ── */
+  .timeline {
+    display: flex; flex-direction: column; gap: 0;
+    border-left: 2px solid var(--border);
+    margin-left: 0.75rem;
+  }
+
+  .tl-item {
+    position: relative;
+    padding: 0 0 2.5rem 2rem;
+  }
+  .tl-item:last-child { padding-bottom: 0; }
+
+  .tl-dot {
+    position: absolute; left: -8px; top: 4px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--paper);
+  }
+  section:nth-child(even) .tl-dot { border-color: var(--white); }
+
+  .tl-year {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.25rem;
+  }
+
+  .tl-role {
+    font-family: var(--display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.15rem;
+  }
+
+  .tl-org {
+    font-size: 0.82rem;
+    color: var(--slate);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .tl-desc {
+    font-size: 0.88rem;
+    color: var(--slate);
+    line-height: 1.7;
+  }
+
+  /* ── CCA ── */
+  .cca-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .cca-card {
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    display: flex; flex-direction: column; gap: 0.4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cca-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #333333, #AAAAAA);
+  }
+
+  .cca-name {
+    font-family: var(--display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .cca-role { font-size: 0.82rem; color: var(--slate); font-weight: 500; }
+  .cca-duration { font-family: var(--mono); font-size: 0.7rem; color: var(--gold); }
+  .cca-detail { font-size: 0.85rem; color: var(--slate); margin-top: 0.3rem; line-height: 1.6; }
+
+  /* ── AWARDS ── */
+  .awards-list { display: flex; flex-direction: column; gap: 0; }
+
+  .award-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .award-row:last-child { border-bottom: none; }
+
+  .award-icon {
+    width: 40px; height: 40px;
+    background: rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .award-name {
+    font-weight: 600;
+    color: var(--navy);
+    font-size: 0.95rem;
+  }
+  .award-body { font-size: 0.82rem; color: var(--slate); margin-top: 0.15rem; }
+  .award-year {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--gold);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 2.5rem 2rem;
+    font-size: 0.8rem;
+    font-family: var(--mono);
+    letter-spacing: 0.08em;
+  }
+  footer span { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    nav { padding: 0 1.2rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.7rem; }
+    section { padding: 60px 1.4rem; }
+    #hero { padding: 90px 1.4rem 60px; }
+    .award-row { grid-template-columns: auto 1fr; }
+    .award-year { grid-column: 2; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .hero-eyebrow, .hero-name, .hero-tagline, .hero-badges, .hero-scroll {
+      opacity: 1; transform: none; animation: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#hero">Hia Cheng Hao</a>
+  <ul class="nav-links">
+    <li><a href="#entrepreneurship">Ventures</a></li>
+    <li><a href="#data">Sales</a></li>
+    <li><a href="#leadership">Leadership</a></li>
+    <li><a href="#cca">CCA</a></li>
+    <li><a href="#service">Service</a></li>
+    <li><a href="#awards">Awards</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-eyebrow">EAE Application Portfolio · Singapore Polytechnic</p>
+  <h1 class="hero-name">Hia Cheng<br><span>Hao</span></h1>
+  <p class="hero-tagline">
+    Aspiring Business & Finance student with hands-on entrepreneurship experience, 
+    a drive to lead, and a passion for creating real value.
+  </p>
+  <div class="hero-badges">
+    <span class="badge">SP Business & Finance</span>
+    <span class="badge">Secondary 4 · Mayflower Secondary School</span>
+    <span class="badge">EAE Applicant 2026</span>
+  </div>
+  <p class="hero-scroll">Scroll to explore</p>
+</section>
+
+<!-- ENTREPRENEURSHIP -->
+<section id="entrepreneurship">
+  <div class="reveal">
+    <p class="section-label">Ventures</p>
+    <h2 class="section-title">Entrepreneurship Experience</h2>
+  </div>
+  <div class="venture-grid">
+
+    <div class="venture-card reveal">
+      <p class="venture-tag">Venture 01</p>
+      <h3 class="venture-name">[Business Name]</h3>
+      <p class="venture-desc">
+        [Describe what you sold, how you started it, and what you learned. 
+        E.g. "Started a bubble tea reselling business during recess, 
+        managing orders for 30+ classmates daily and negotiating bulk prices with suppliers."]
+      </p>
+    </div>
+
+    <div class="venture-card reveal">
+      <p class="venture-tag">Venture 02</p>
+      <h3 class="venture-name">[Business Name]</h3>
+      <p class="venture-desc">
+        [Describe your second venture here. What problem did you solve? 
+        How did you market it? What skills did you gain?]
+      </p>
+    </div>
+
+    <div class="venture-card reveal">
+      <p class="venture-tag">Venture 03</p>
+      <h3 class="venture-name">[Business Name]</h3>
+      <p class="venture-desc">
+        [Add more ventures as needed. Focus on initiative, problem-solving, 
+        and results.]
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SALES DATA -->
+<section id="data">
+  <div class="reveal">
+    <p class="section-label">Business Data</p>
+    <h2 class="section-title">Sales & Revenue Record</h2>
+  </div>
+
+  <div class="data-table-wrap reveal">
+    <table>
+      <thead>
+        <tr>
+          <th>Product / Service</th>
+          <th>Period</th>
+          <th>Units Sold</th>
+          <th>Revenue (SGD)</th>
+          <th>Channel</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>[Product Name]</td>
+          <td>Jan – Mar 2024</td>
+          <td class="num">[00]</td>
+          <td class="num">$[000]</td>
+          <td>Instagram / Carousell</td>
+        </tr>
+        <tr>
+          <td>[Product Name]</td>
+          <td>Apr – Jun 2024</td>
+          <td class="num">[00]</td>
+          <td class="num">$[000]</td>
+          <td>Word of mouth</td>
+        </tr>
+        <tr>
+          <td>[Product Name]</td>
+          <td>Jul – Dec 2024</td>
+          <td class="num">[00]</td>
+          <td class="num">$[000]</td>
+          <td>School bazaar</td>
+        </tr>
+        <tr>
+          <td>[Product Name]</td>
+          <td>Jan – May 2025</td>
+          <td class="num">[00]</td>
+          <td class="num">$[000]</td>
+          <td>[Channel]</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="data-total reveal">
+    <div class="total-pill">
+      <span class="t-val">$[000]</span>
+      <span class="t-label">Total Revenue</span>
+    </div>
+    <div class="total-pill">
+      <span class="t-val">[000]</span>
+      <span class="t-label">Units Sold</span>
+    </div>
+    <div class="total-pill">
+      <span class="t-val">[0]</span>
+      <span class="t-label">Ventures Launched</span>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership">
+  <div class="reveal">
+    <p class="section-label">Leadership</p>
+    <h2 class="section-title">Leadership Roles</h2>
+  </div>
+
+  <div class="timeline">
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <p class="tl-year">2023 / 2024</p>
+      <h3 class="tl-role">Class Vice Chairperson</h3>
+      <p class="tl-org">Mayflower Secondary School</p>
+      <p class="tl-desc">
+        Attended leadership workshops that taught me what kind of leader I am. Supported the Class Chairperson in managing the class, facilitated communication between students and teachers, and helped organise class activities such as the interclass games, where classes compete with one another in various sports.
+      </p>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <p class="tl-year">2024</p>
+      <h3 class="tl-role">Lower Secondary Committee</h3>
+      <p class="tl-org">Infocomm Club</p>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <p class="tl-year">2025</p>
+      <h3 class="tl-role">Vice Chairperson</h3>
+      <p class="tl-org">Infocomm Club</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CCA -->
+<section id="cca">
+  <div class="reveal">
+    <p class="section-label">Co-Curricular</p>
+    <h2 class="section-title">CCA: Infocomm Club 2023–2026</h2>
+  </div>
+
+  <div class="cca-grid">
+
+    <div class="cca-card reveal">
+      <p class="cca-duration">2025</p>
+      <h3 class="cca-name">Infocomm Club</h3>
+      <p class="cca-role">Vice Chairperson</p>
+      <p class="cca-detail">
+        Led club planning and operations such as arranging a duty roster, coordinated with members and assisted teachers in running the CCA. Together with the Chairperson, drove key initiatives such as organising an archery programme as a bonding activity — allowing CCA members to take a break while having a fun and memorable time.
+      </p>
+    </div>
+
+    <div class="cca-card reveal">
+      <p class="cca-duration">2024</p>
+      <h3 class="cca-name">Infocomm Club</h3>
+      <p class="cca-role">Lower Secondary Committee</p>
+      <p class="cca-detail">
+        Facilitated club events for junior members and supported senior leaders in running Infocomm activities. Taught new members how to run certain school systems and basic Infocomm skills such as operating speakers and microphones, and how to use the soundboard.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="reveal" style="margin-top: 3rem;">
+    <p class="section-label">Events & Competitions</p>
+    <h3 style="font-family: var(--display); font-size: 1.4rem; font-weight: 700; color: var(--navy); border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; margin-bottom: 1.5rem;">Events / Competition</h3>
+  </div>
+
+  <div class="awards-list reveal">
+
+    <div class="award-row">
+      <div class="award-icon">🎬</div>
+      <div>
+        <p class="award-name">Appreciating NSmen Video Competition</p>
+        <p class="award-body">Infocomm Club</p>
+      </div>
+      <p class="award-year">2023</p>
+    </div>
+
+    <div class="award-row">
+      <div class="award-icon">✍️</div>
+      <div>
+        <p class="award-name">Xin Lei Jiang — Chinese Creative Writing with Photography</p>
+        <p class="award-body">Infocomm Club</p>
+      </div>
+      <p class="award-year">2023</p>
+    </div>
+
+    <div class="award-row">
+      <div class="award-icon">🎞️</div>
+      <div>
+        <p class="award-name">N.E.mation! Story Creation Competition</p>
+        <p class="award-body">Infocomm Club</p>
+      </div>
+      <p class="award-year">2023</p>
+    </div>
+
+    <div class="award-row">
+      <div class="award-icon">🏫</div>
+      <div>
+        <p class="award-name">Open House Involvement</p>
+        <p class="award-body">Infocomm Club</p>
+      </div>
+      <p class="award-year">2024</p>
+    </div>
+
+    <div class="award-row">
+      <div class="award-icon">🎮</div>
+      <div>
+        <p class="award-name">Games Development Workshop</p>
+        <p class="award-body">Infocomm Club</p>
+      </div>
+      <p class="award-year">2024</p>
+    </div>
+
+    <div class="award-row">
+      <div class="award-icon">🔒</div>
+      <div>
+        <p class="award-name">Cybersecurity Workshop</p>
+        <p class="award-body">Infocomm Club</p>
+      </div>
+      <p class="award-year">2024</p>
+    </div>
+
+    <div class="award-row">
+      <div class="award-icon">🎬</div>
+      <div>
+        <p class="award-name">Appreciating NSmen Video Competition</p>
+        <p class="award-body">Infocomm Club</p>
+      </div>
+      <p class="award-year">2024</p>
+    </div>
+
+    <div class="award-row">
+      <div class="award-icon">📷</div>
+      <div>
+        <p class="award-name">Photography Workshop by Canon</p>
+        <p class="award-body">Infocomm Club</p>
+      </div>
+      <p class="award-year">2024</p>
+    </div>
+
+    <div class="award-row">
+      <div class="award-icon">🎤</div>
+      <div>
+        <p class="award-name">Speech Day</p>
+        <p class="award-body">Infocomm Club</p>
+      </div>
+      <p class="award-year">2024</p>
+    </div>
+
+    <div class="award-row">
+      <div class="award-icon">🚀</div>
+      <div>
+        <p class="award-name">Learning Journey to Titan Tech Academy</p>
+        <p class="award-body">Infocomm Club</p>
+      </div>
+      <p class="award-year">2024</p>
+    </div>
+
+    <div class="award-row">
+      <div class="award-icon">💡</div>
+      <div>
+        <p class="award-name">Lead Forward Workshop by IMDA</p>
+        <p class="award-body">Infocomm Club</p>
+      </div>
+      <p class="award-year">2025</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SERVICE -->
+<section id="service">
+  <div class="reveal">
+    <p class="section-label">Community</p>
+    <h2 class="section-title">Service & Contributions</h2>
+  </div>
+
+  <div class="timeline">
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <p class="tl-year">2023 · 6 hours</p>
+      <h3 class="tl-role">Sec 1 VIA — Mosquito Repellent Making</h3>
+      <p class="tl-org">Mayflower Secondary School</p>
+      <p class="tl-desc">
+        Volunteered as a participant to make mosquito repellent cream, which was distributed to the less fortunate around the Ang Mo Kio neighbourhood.
+      </p>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <p class="tl-year">2024 · 6 hours</p>
+      <h3 class="tl-role">2D VIA — Intergenerational Bonding</h3>
+      <p class="tl-org">Ren Ci Nursing Home</p>
+      <p class="tl-desc">
+        Organised events to entertain the elderly at Ren Ci Nursing Home. Activities included karaoke, water bottle bowling, and chatting with the elderly to keep them company.
+      </p>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <p class="tl-year">2024–2026 · 18 hours</p>
+      <h3 class="tl-role">Helper at Infocomm CCA Open House</h3>
+      <p class="tl-org">Infocomm Club, Mayflower Secondary School</p>
+      <p class="tl-desc">
+        In my first year, I was tasked with attracting Primary 6 students to the booth, sharing my CCA experience, and handling simple tasks such as setting up and packing up booths and systems. As I gained more experience, I gradually took over from seniors in operating AV systems and assisting other CCAs during open house — for example, playing soundtracks for modern dance and Chinese dance, and adjusting microphones and operating speakers for the choir and band performances.
+      </p>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <p class="tl-year">2025 · 24 hours</p>
+      <h3 class="tl-role">Participant — Pattaya Overseas Community Service Trip</h3>
+      <p class="tl-org">Mayflower Secondary School</p>
+      <p class="tl-desc">
+        Visited an orphanage, a local school, and an anti-human trafficking centre in Pattaya over four days.<br><br>
+        <strong>Day 1 — Orphanage:</strong> Went shopping for food and lifestyle products to donate, participated in a flower potting activity with the children, and played football with them during breaks. Despite the language barrier, we bonded genuinely and meaningfully.<br><br>
+        <strong>Day 2 — Local School:</strong> Visited a school with extremely old and outdated facilities. Despite this, the students were optimistic, grateful, and welcoming — doing their best to communicate in English. It was a humbling reminder to be grateful for what we have.<br><br>
+        <strong>Day 3 — Orphanage (Pattaya Sheep Farm):</strong> Brought the children to Pattaya Sheep Farm, acting as their caregivers — guiding them around, watching performances, and joining in activities together. When it was time to say goodbye, many children were reluctant to leave. It was a truly heartwarming experience that brought some of us to tears.<br><br>
+        <strong>Day 4 — Anti-Human Trafficking Centre:</strong> Hand-prepared food supplies before visiting, and the organisers arranged a vendor to provide lunch. I accompanied the children throughout the day, playing sports with friends who had also volunteered while others played card games. By the end, we had not only learned about their daily lives but made new friends along the way.<br><br>
+        This trip was deeply enriching and insightful, teaching me to be more grateful for what I have. It has truly left a lasting impression on me.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="reveal">
+    <p class="section-label">Recognition</p>
+    <h2 class="section-title">Awards & Achievements</h2>
+  </div>
+
+  <div class="awards-list reveal">
+
+    <div class="award-row">
+      <div class="award-icon">🏆</div>
+      <div>
+        <p class="award-name">[Award Name]</p>
+        <p class="award-body">[Issuing Organisation / School]</p>
+      </div>
+      <p class="award-year">[Year]</p>
+    </div>
+
+    <div class="award-row">
+      <div class="award-icon">🥇</div>
+      <div>
+        <p class="award-name">[Award Name]</p>
+        <p class="award-body">[Issuing Organisation]</p>
+      </div>
+      <p class="award-year">[Year]</p>
+    </div>
+
+    <div class="award-row">
+      <div class="award-icon">🎖️</div>
+      <div>
+        <p class="award-name">[Award Name]</p>
+        <p class="award-body">[Issuing Organisation]</p>
+      </div>
+      <p class="award-year">[Year]</p>
+    </div>
+
+    <div class="award-row">
+      <div class="award-icon">📜</div>
+      <div>
+        <p class="award-name">[Award Name]</p>
+        <p class="award-body">[Issuing Organisation]</p>
+      </div>
+      <p class="award-year">[Year]</p>
+    </div>
+
+    <div class="award-row">
+      <div class="award-icon">⭐</div>
+      <div>
+        <p class="award-name">[Award Name]</p>
+        <p class="award-body">[Issuing Organisation]</p>
+      </div>
+      <p class="award-year">[Year]</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>EAE Portfolio · <span>Hia Cheng Hao</span> · SP Business & Finance · 2026</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        // stagger siblings
+        const siblings = [...entry.target.parentElement.querySelectorAll('.reveal')];
+        const idx = siblings.indexOf(entry.target);
+        entry.target.style.transitionDelay = (idx * 0.07) + 's';
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Active nav link highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--white)'
+        : 'rgba(255,255,255,0.7)';
+    });
+  });
+</script>
+</body>
+</html>
